@@ -1,0 +1,6 @@
+@media (max-width: 450px) {
+    .w50 {
+        width: 100% !important;
+        float: none;
+    }
+}

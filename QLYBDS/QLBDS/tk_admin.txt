@@ -1,0 +1,29 @@
+SELECT * FROM users;
+INSERT INTO users (username, email, fullname, password, role) 
+VALUES ('admindaoanhtu', 'daotu2110@gmail.com', 'Đào Anh Tú', '$2y$10$uvza8tP0c7pbxV3afH/g1utsTd59i9UKcNwpHBOw0Cqt4cIVNMiw6', 'admin');
+
+
+INSERT INTO users (username, email, fullname, password, role) 
+VALUES ('userdaoanhtu', 'sendmail2110@gmail.com', 'Đào Anh Tú', '$2y$10$uvza8tP0c7pbxV3afH/g1utsTd59i9UKcNwpHBOw0Cqt4cIVNMiw6', 'user');
+
+
+(Mật khẩu mẫu: admin123, đã mã hóa).
+
+nguyenmanhtuanadmin
+
+Nguyễn Mạnh Tuân
+
+nguyenmanhtuan@gmail.com
+
+Mật khẩu: nguyenmanhtuan123
++) Tài khoản quản lý:
+nguyenmanhtuanmanager
+
+Quản lý Nguyễn Mạnh Tuân
+
+nguyenmanhtuanquanly@gmail.com
+
+Mật khẩu: nguyenmanhtuanquanly3
+
+
+trang: http://localhost/QLBDS/account/login

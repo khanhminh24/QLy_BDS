@@ -1,0 +1,102 @@
+CREATE TABLE batDongSan (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    diaChi VARCHAR(255) NOT NULL,
+    quanHuyen VARCHAR(100) NOT NULL,              -- Input option (Hà Nội)
+    tenChuNha VARCHAR(100) DEFAULT NULL,
+    soDienThoai VARCHAR(15) DEFAULT NULL,
+    dienTich DECIMAL(10,2) NOT NULL,              -- m²
+    soTang INT NOT NULL,
+    matTien DECIMAL(10,2) NOT NULL,               -- Mét
+    giaThue DECIMAL(15,2) NOT NULL,               -- Triệu VNĐ
+    hoaHong DECIMAL(5,2) NOT NULL,            -- %
+    thongTin TEXT DEFAULT NULL,
+    trangThai ENUM('con_hang','het_hang') NOT NULL DEFAULT 'con_hang',
+    cheDoHienThi ENUM('public','private') NOT NULL DEFAULT 'public',
+    nguonHang VARCHAR(100) DEFAULT 'Admin',
+    ngayTao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    capNhat TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE hinhAnhBatDongSan (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    batDongSan_id INT NOT NULL,
+    image_path VARCHAR(255) NOT NULL,
+    upload_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (batDongSan_id) REFERENCES batDongSan(id) ON DELETE CASCADE
+);
+================================
+CREATE TABLE quanHuyen (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tenQuan VARCHAR(100) NOT NULL UNIQUE
+);
+
+
+CREATE TABLE batDongSan (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    diaChi VARCHAR(255) NOT NULL,
+    quanHuyen_id INT NOT NULL,
+    tenChuNha VARCHAR(100) DEFAULT NULL,
+    soDienThoai VARCHAR(15) DEFAULT NULL,
+    dienTich DECIMAL(10,2) NOT NULL,
+    soTang INT NOT NULL,
+    matTien DECIMAL(10,2) NOT NULL,
+    giaThue DECIMAL(15,2) NOT NULL,
+    hoaHong DECIMAL(5,2) NOT NULL,
+    thongTin TEXT DEFAULT NULL,
+    trangThai_id INT NOT NULL,
+    cheDoHienThi ENUM('public','private') NOT NULL DEFAULT 'public',
+    nguonHang VARCHAR(100) DEFAULT 'Admin',
+    ngayTao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    capNhat TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (quanHuyen_id) REFERENCES quanHuyen(id),
+    FOREIGN KEY (trangThai_id) REFERENCES trangThai(id)
+);
+
+
+CREATE TABLE trangThai (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tenTrangThai VARCHAR(50) NOT NULL UNIQUE
+);
+
+INSERT INTO trangThai (tenTrangThai) VALUES ('Còn hàng'), ('Hết hàng');
+
+
+CREATE TABLE hinhAnhBatDongSan (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    batDongSan_id INT NOT NULL,
+    image_path VARCHAR(255) NOT NULL,
+    upload_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (batDongSan_id) REFERENCES batDongSan(id) ON DELETE CASCADE
+);
+
+INSERT INTO quanHuyen (tenQuan) VALUES
+('Ba Đình'),
+('Hoàn Kiếm'),
+('Tây Hồ'),
+('Long Biên'),
+('Cầu Giấy'),
+('Đống Đa'),
+('Hai Bà Trưng'),
+('Hoàng Mai'),
+('Thanh Xuân'),
+('Hà Đông'),
+('Bắc Từ Liêm'),
+('Nam Từ Liêm'),
+('Sóc Sơn'),
+('Đông Anh'),
+('Gia Lâm'),
+('Thanh Trì'),
+('Mê Linh'),
+('Ba Vì'),
+('Phúc Thọ'),
+('Đan Phượng'),
+('Hoài Đức'),
+('Quốc Oai'),
+('Thạch Thất'),
+('Chương Mỹ'),
+('Thanh Oai'),
+('Thường Tín'),
+('Phú Xuyên'),
+('Ứng Hòa'),
+('Mỹ Đức'),
+('Sơn Tây');

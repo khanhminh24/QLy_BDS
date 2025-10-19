@@ -1,0 +1,25 @@
+Bảng batDongSan gồm các trường:
+- id INT AUTO_INCREMENT PRIMARY KEY, 
+- diaChi VARCHAR(255) NOT NULL
+- quanHuyen (không được trống và chọn input option những quận của thành phố Hà Nội)
+- tenChuNha (có thể null)
+- soDienThoai (có thể null)
+- dienTich (not null)
+- soTang (not null)
+- matTien (not null)
+- giaThue (not null)
+- hoaHong 
+- thongTin (có thể null)
+- trangThai (sẽ chọn ở input radio còn hàng hoặc hết hàng không được để trống, mặc định là còn hàng)
+- cheDoHienThi (sẽ có input radio để chọn public hoặc private mặc định là public, không được null)
+- nguonHang (có thể null, mặc định là "Admin")
+- ngayTao (thời gian ngày tạo)
+- capNhat (thời gian cập nhật)
+
+Bảng hinhAnhBatDongSan gồm các trường:
+- id INT AUTO_INCREMENT PRIMARY KEY
+- batDongSan_id INT not null
+- image_path VARCHAR(255) NOTNULL
+- upload_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+Bạn hãy viết lệnh tạo 2 bảng trên bằng MySQL và tạo cho mình giao diện điền thông tin chuẩn responsive web bao gồm: Địa chỉ, Quận Huyện, Tên Chủ Nhà, Số Điện Thoại, Diện Tích (bên cạnh có đơn vị chú thích sẵn là mét vuông), Số Tầng, Mặt Tiền (bên cạnh có đơn vị chú thích sẵn là Mét), Giá Thuê (bên cạnh có đơn vị chú thích sẵn là Triệu), Hoa Hồng (bên cạnh có đơn vị chú thích sẵn là %), Thông Tin (có thể điền nhiều text), Trạng Thái (dùng input type radio có 2 sự lựa chọn là: Còn hàng hoặc Hết hàng, mặc định là Còn hàng), Chế độ hiển thị (dùng input type radio có 2 sự lựa chọn là: Công khai hoặc Riêng tư, mặc định là Công khai) dùng Bootstrap v3.3.7 và chuẩn hóa validation cho mình nữa nhé.
